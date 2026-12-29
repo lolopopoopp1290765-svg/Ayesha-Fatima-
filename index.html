@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عائشہ فاطمہ کے نام</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:linear-gradient(160deg,#2b0a1f,#6b1236,#b03060);
+    color:#fff;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;
+    text-align:center;overflow-x:hidden}
+  #cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;background:#2b0a1f;gap:24px;padding:20px}
+  #cover h1{font-size:2rem;line-height:2.4}
+  button{background:#ff4d79;color:#fff;border:none;border-radius:40px;
+    padding:14px 36px;font-size:1.3rem;font-family:inherit;cursor:pointer;
+    animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  section{padding:70px 20px;opacity:0;transform:translateY(40px);transition:all 1.2s}
+  section.show{opacity:1;transform:none}
+  h2{font-size:1.8rem;line-height:2.4;margin-bottom:20px}
+  p{font-size:1.2rem;line-height:2.4;max-width:520px;margin:auto}
+  .frame{width:260px;max-width:80%;border:6px solid #fff;border-radius:20px;
+    box-shadow:0 0 40px rgba(255,120,160,.7);margin:20px auto;display:block;
+    animation:float 4s ease-in-out infinite}
+  .frame.b{border-radius:50%;aspect-ratio:1;object-fit:cover;animation-delay:1s}
+  @keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+  .heart{position:fixed;bottom:-30px;font-size:24px;animation:rise linear forwards;
+    pointer-events:none;z-index:5}
+  @keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+  #yt{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <h1>عائشہ فاطمہ،<br>آپ کے لیے ایک چھوٹا سا تحفہ ❤️</h1>
+  <button id="open">کھولیے</button>
+</div>
+
+<section>
+  <h2>عائشہ فاطمہ ❤️</h2>
+  <img class="frame" src="Snapchat-1331602162.jpg" alt="">
+  <p>آپ کی مسکراہٹ میرے ہر دن کو روشن کر دیتی ہے۔</p>
+</section>
+
+<section>
+  <h2>ہم دونوں</h2>
+  <img class="frame b" src="IMG-20261116-WA0064.jpg" alt="">
+  <p>آپ کے بغیر یہ سب کچھ ادھورا ہے۔ آپ میری دعا کا جواب ہیں۔</p>
+</section>
+
+<section>
+  <h2>میرا وعدہ</h2>
+  <p>ہر حال میں، ہر موسم میں، آخری سانس تک میں آپ کے ساتھ ہوں۔<br>
+  میں آپ سے بہت محبت کرتا ہوں۔ ❤️</p>
+  <p style="margin-top:30px">— آپ کا ڈینی</p>
+</section>
+
+<iframe id="yt" allow="autoplay"></iframe>
+
+<script>
+  function heart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=['❤️','💖','💕','🌹'][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(4+Math.random()*4)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  }
+  document.getElementById('open').onclick=()=>{
+    document.getElementById('cover').style.display='none';
+    document.getElementById('yt').src=
+      'https://www.youtube.com/embed/GJWU2Y_tGRk?autoplay=1&loop=1&playlist=GJWU2Y_tGRk';
+    setInterval(heart,500);
+    document.querySelectorAll('section').forEach((s,i)=>
+      setTimeout(()=>s.classList.add('show'),i*600));
+  };
+  const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')));
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
